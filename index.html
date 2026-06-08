@@ -1,0 +1,232 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Restaurant Connect - Global Owners Network</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <script type="text/javascript" src="restro.js"></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🍽️ RestroLink</h1>
+        <p>Connecting restaurant owners worldwide to share success &amp; cuisine</p>
+        <nav>
+            <a href="index.php?page=home" id="navHome">🏠 Home</a>
+            <a href="index.php?page=login" id="navLogin">🔐 Login</a>
+            <a href="index.php?page=register" id="navRegister">📝 Register</a>
+            <a href="index.php?page=dashboard" id="navDashboard" class="hidden">📊 Dashboard</a>
+            <a href="index.php?page=submit" id="navSubmit" class="hidden">✍️ Share Success</a>
+            <a href="logout.php" id="navLogout" class="hidden">🚪 Logout</a>
+        
+        </nav>
+    </header>
+    <div class="main-content" id="mainContent">
+            </div>
+    <footer>
+        <p>&copy; 2025 Restaurant Connect — Uniting global restaurant owners</p>
+        <p id="onlineStatus"></p>
+    </footer>
+</div>
+<div class="page-header">
+    <h2>🌍 Latest Success Stories</h2>
+    <p>Real experiences from restaurant owners around the globe</p>
+</div>
+
+<div id="greeting"></div>
+
+<div class="filter-section">
+    <label>🔍 Filter by Cuisine:</label>
+    <select id="cuisineFilter">
+        <option value="">All Cuisines</option>
+        <option value="Italian">🇮🇹 Italian</option>
+        <option value="Chinese">🇨🇳 Chinese</option>
+        <option value="Indian">🇮🇳 Indian</option>
+        <option value="Mexican">🇲🇽 Mexican</option>
+        <option value="French">🇫🇷 French</option>
+        <option value="Japanese">🇯🇵 Japanese</option>
+        <option value="Thai">🇹🇭 Thai</option>
+        <option value="Greek">🇬🇷 Greek</option>
+    </select>
+    
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔎 Search stories..." />
+        <button onclick="searchIdeas()">Search</button>
+    </div>
+</div>
+
+<div id="ideasContainer">
+    <!-- Ideas will be loaded here by JavaScript -->
+    <div class="loading">Loading stories...</div>
+</div>
+
+<div class="load-more">
+    <button id="loadMoreBtn" onclick="loadMoreIdeas()">Load More Stories</button>
+</div>
+<div class="auth-container">
+    <div class="auth-box">
+        <h2>Welcome Back! 👋</h2>
+        <p class="auth-subtitle">Login to share your restaurant success stories</p>
+        
+        <form id="loginForm" class="auth-form">
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" name="email" required="required" />
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="password" required="required" />
+            </div>
+            
+            <button type="submit" class="btn-primary">Login →</button>
+        </form>
+        
+        <div id="loginMessage"></div>
+        
+        <div class="auth-footer">
+            <p>New to Restaurant Connect? <a href="index.php?page=register">Create an account</a></p>
+        </div>
+    </div>
+</div>
+<div class="auth-container">
+    <div class="auth-box">
+        <h2>Join Global Restaurant Owners 🌍</h2>
+        <p class="auth-subtitle">Connect, share, and grow together</p>
+        
+        <form id="registerForm" class="auth-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" required="required" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" name="email" required="required" />
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" name="password" required="required" />
+                <div id="passwordStrength" class="strength-meter"></div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="restaurant_name">Restaurant Name</label>
+                    <input type="text" id="restaurant_name" name="restaurant_name" required="required" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="cuisine_type">Cuisine Type</label>
+                    <select id="cuisine_type" name="cuisine_type" required="required">
+                        <option value="">Select Cuisine</option>
+                        <option>Italian</option>
+                        <option>Chinese</option>
+                        <option>Indian</option>
+                        <option>Mexican</option>
+                        <option>French</option>
+                        <option>Japanese</option>
+                        <option>Thai</option>
+                        <option>Greek</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" name="country" required="required" />
+            </div>
+            
+            <button type="submit" class="btn-primary">Register Now →</button>
+        </form>
+        
+        <div id="registerMessage"></div>
+        
+        <div class="auth-footer">
+            <p>Already have an account? <a href="index.php?page=login">Sign in here</a></p>
+        </div>
+    </div>
+</div>
+<div id="dashboardContent">
+    <div class="dashboard-header">
+        <h2>Welcome back, <span id="userFullname">Restaurant Owner</span>! 👨‍🍳</h2>
+        <p class="dashboard-stats">You've shared <span id="ideaCount">0</span> success story(s) with the community</p>
+    </div>
+    
+    <div class="dashboard-actions">
+        <button onclick="window.location.href='index.php?page=submit'" class="btn-success">➕ Share New Success Story</button>
+    </div>
+    
+    <div class="my-ideas-section">
+        <h3>📖 Your Shared Success Stories</h3>
+        <div id="myIdeasContainer">
+            <div class="loading">Loading your stories...</div>
+        </div>
+    </div>
+    
+    <div class="community-tip">
+        <h4>💡 Community Tip</h4>
+        <p>Restaurant owners who share their experiences get 3x more engagement and collaboration opportunities!</p>
+    </div>
+</div>
+<div class="submit-idea-container">
+    <div class="idea-form-header">
+        <h2>📢 Share Your Restaurant Success Story</h2>
+        <p>Inspire thousands of restaurant owners worldwide with your journey</p>
+    </div>
+    
+    <form id="ideaForm" class="idea-form">
+        <div class="form-group">
+            <label for="title">Success Story Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g., How I Doubled My Revenue in 6 Months" required="required" />
+        </div>
+        
+        <div class="form-group">
+            <label for="storyRestaurantName">Restaurant Name</label>
+            <input type="text" id="storyRestaurantName" name="restaurant_name" required="required" />
+        </div>
+        
+        <div class="form-group">
+            <label for="storyCuisine">Cuisine Type</label>
+            <select id="storyCuisine" name="cuisine_type" required="required">
+                <option value="">Select your cuisine</option>
+                <option>Italian</option>
+                <option>Chinese</option>
+                <option>Indian</option>
+                <option>Mexican</option>
+                <option>French</option>
+                <option>Japanese</option>
+                <option>Thai</option>
+                <option>Greek</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="story">Your Success Story</label>
+            <textarea id="story" name="story" rows="8" placeholder="Describe your success, strategies, innovations, challenges overcome, and key lessons learned..." required="required"></textarea>
+            <div id="charCount" class="char-counter">2000 characters remaining</div>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-publish">🌟 Publish Story</button>
+            <button type="button" class="btn-cancel" onclick="window.location.href='index.php?page=dashboard'">Cancel</button>
+        </div>
+    </form>
+    
+    <div id="ideaMessage"></div>
+    
+    <div class="writing-tips">
+        <h4>✍️ Writing Tips for Maximum Impact</h4>
+        <ul>
+            <li><strong>Be specific</strong> - Detail exactly what strategies worked</li>
+            <li><strong>Share metrics</strong> - Numbers speak louder</li>
+            <li><strong>Include challenges</strong> - Honest struggles make stories relatable</li>
+            <li><strong>Actionable advice</strong> - Give others steps they can copy</li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
